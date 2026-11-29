@@ -53,5 +53,5 @@ The API URL is set on line 4 of app.js. The tests POST and PATCH entries, so the
 
 ## AI Use
 
-Claude (Anthropic) drafted much of the code carried forward from HW3 and HW4, the page and the Worker for F-01 and F-02. I validated it, and the delegation records are in my earlier homework repositories, linked from docs/DDR-LOG.md. For this final project, Claude drafted ADR-001, the sourcing audit tables, the TOOLS.md columns, and this README, and it advises on the documentation under DDR-002. F-06 is built by hand, with Copilot disabled, under DDR-003. GitHub Copilot is installed in the dev container and is listed in TOOLS.md.
+Claude (Anthropic) drafted much of the code carried forward from HW3 and HW4, the page and the Worker for F-01 and F-02. I validated it, and the delegation records are in my earlier homework repositories, linked from docs/DDR-LOG.md. For this final project, Claude drafted ADR-001, the sourcing audit tables, the TOOLS.md columns, and this README, and it advises on the documentation under DDR-002. F-06 was planned as a hand-build (DDR-003). On 2026-11-29 I changed that, and Claude drafts it under DDR-006. GitHub Copilot is installed in the dev container and is listed in TOOLS.md.
 I wrote F-07, the chair status update, myself.
