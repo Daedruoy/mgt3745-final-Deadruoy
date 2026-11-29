@@ -23,7 +23,7 @@ Committed with the RAT, before any F-06 code. Each prediction resolves after the
 
 ### Success criteria
 
-How each F-06 and F-07 row is checked. "Test" means a case in evals/worker.test.js. "Judgment" means a page behavior graded by two graders, me and the graduated brother named in docs/DDR-002.md, with their agreement counted. "Human" means read by hand. The F-06 test cases are written before the F-06 code (docs/DDR-003.md). The rows themselves are in context/FEATURES.md.
+How each F-06 and F-07 row is checked. "Test" means a case in evals/worker.test.js. "Judgment" means a page behavior graded by two graders, me and the graduated brother named in docs/DDR-002.md, with their agreement counted. "Human" means read by hand. The F-06 test cases are written before the F-06 code (docs/DDR-006.md). The rows themselves are in context/FEATURES.md.
 
 | Row | Checked by | Where |
 |---|---|---|
