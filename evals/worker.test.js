@@ -38,6 +38,9 @@ test("EARS: WHEN a valid entry is submitted, THE SYSTEM SHALL store it with a ti
       initiative: "general",
       updateTitle: marker,
       eventDate: "2026-12-31",
+      updateType: "event",
+      startTime: "18:00",
+      location: "Student Center",
     }),
   });
   assert.equal(post.status, 201);
@@ -61,6 +64,9 @@ test("EARS: WHEN a chair marks their own update as completed, THE SYSTEM SHALL u
       initiative: "general",
       updateTitle: marker,
       eventDate: "2026-12-31",
+      updateType: "event",
+      startTime: "18:00",
+      location: "Student Center",
     }),
   });
   const created = await post.json();
@@ -91,6 +97,9 @@ test("EARS: IF a chair attempts to mark an update as completed that they did not
       initiative: "general",
       updateTitle: marker,
       eventDate: "2026-12-31",
+      updateType: "event",
+      startTime: "18:00",
+      location: "Student Center",
     }),
   });
   const created = await post.json();
@@ -117,6 +126,9 @@ test("EARS: IF the status value is not 'pending' or 'completed', THEN THE SYSTEM
       initiative: "general",
       updateTitle: marker,
       eventDate: "2026-12-31",
+      updateType: "event",
+      startTime: "18:00",
+      location: "Student Center",
     }),
   });
   const created = await post.json();
