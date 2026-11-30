@@ -2,8 +2,9 @@
 
 **One sentence:** A web page where Nu Mu chairs post time-sensitive chapter updates in one official place, so brothers stop missing times and dates that were shared in group chats.
 
-**Deployed:** Not deployed. The page runs locally and calls an API on Cloudflare Workers. This repository's own API is at https://mgt3745-final.princemuteteke.workers.dev. The page itself currently calls the HW4 API at https://mgt3745-hw4.princemuteteke.workers.dev (app.js line 4).  
-**Status:** Partly working. The API passes its six evals against this repository's own Worker, but the page still calls the HW4 Worker, so the page and this repository's API are not connected yet.  
+**Deployed:** Page: https://daedruoy.github.io/mgt3745-final-Deadruoy/ (GitHub Pages). API: https://mgt3745-final.princemuteteke.workers.dev (Cloudflare Worker and D1).  
+**Status:** Working. The API passes 25 of 25 evals against the deployed Worker (2026-11-30). The F-06 form and the Worker are live together. The three observed users have not yet used it, so the success measures in context/PROJECT.md are not yet measured.
+
 **Hours spent:** 4
 
 ## See It Work
@@ -32,6 +33,10 @@ API=https://mgt3745-final.princemuteteke.workers.dev npm test
 ```
 
 The API URL is set on line 4 of app.js. The tests POST and PATCH entries, so they write rows. This repository's own database holds only test rows.
+
+## Rolling back
+
+Roll the Worker back with `npx wrangler rollback <version id> --config worker/wrangler.toml`. The version ids, what I saw when I tried it on 2026-11-30, and what a rollback does not undo are in [docs/DEPLOY.md](docs/DEPLOY.md). A rollback does not change the database, so check the page and the Worker go back together.
 
 ## The Record
 
