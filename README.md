@@ -2,7 +2,7 @@
 
 **One sentence:** A web page where Nu Mu chairs post time-sensitive chapter updates in one official place, so brothers stop missing times and dates that were shared in group chats.
 
-**Deployed:** Page: https://daedruoy.github.io/mgt3745-final-Deadruoy/ (GitHub Pages). API: https://mgt3745-final.princemuteteke.workers.dev (Cloudflare Worker and D1).  
+**Deployed:** Page: https://daedruoy.github.io/mgt3745-final-Deadruoy/ (GitHub Pages). API: https://mgt3745-final.princemuteteke.workers.dev (Cloudflare Worker and D1).
 **Status:** Working. The API passes 25 of 25 evals against the deployed Worker (2026-11-30). The F-06 form and the Worker are live together. The three observed users have not yet used it, so the success measures in context/PROJECT.md are not yet measured.
 
 **Hours spent:** 4
