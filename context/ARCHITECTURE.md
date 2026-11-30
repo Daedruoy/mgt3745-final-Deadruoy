@@ -85,6 +85,7 @@ A structure is enforced by the code or the platform. An instruction is a rule th
 | A DDR exists before a tool is used | Instruction | The DDR rule in context/CLAUDE.md and the course brief. | Broken before 2026-11-21. docs/DDR-004.md was written after the work. |
 | What Claude can reach | Structure | Claude has no access to the repository, Cloudflare, or my machine. Its output reaches the repository only when I paste and commit it. | I could paste anything, so what crosses depends on my care. |
 | Copilot stays off | Instruction (a per-workspace setting) | Disabled for this workspace since 2026-11-27. | A new Codespace turns it back on. |
+| Changes to main go through a pull request | Instruction | My habit and the PR template. No branch protection rule exists on main, so nothing stops a direct push. | The same gap as DDRs: it holds only while I follow it. The fix is a protection rule on main. |
 
 ## What a builder can do without my approval
 
