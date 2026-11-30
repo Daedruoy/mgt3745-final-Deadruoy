@@ -1,8 +1,114 @@
 # Architecture
 
-Status: ACTIVE in Module 4.
+Status: current as of 2026-11-30. The sections down to the horizontal rule describe the system as deployed. Everything below the rule is carried forward from HW3 and HW4 and kept as the record.
 
-## Gate
+Numbering: "ADR-001" with no prefix means docs/ADR-001.md, the decision for this final project: build on Cloudflare Workers, D1, and a static page. The two records below the rule are labeled HW3 ADR-001 and HW4 ADR-002. Files carried forward from HW3 to HW5 (context/FEATURES.md, context/EVALS.md, and the audit) use "ADR-001" and "ADR-002" in that older sense.
+
+## Current architecture
+
+```mermaid
+flowchart LR
+    subgraph Visitor["Visitor's browser (chair, brother, Secretary)"]
+        PG["Page<br/>index.html, app.js, styles.css"]
+    end
+    subgraph GH["GitHub (public repository)"]
+        PAGES["GitHub Pages<br/>serves the files on main"]
+        REPO["Repository and history"]
+    end
+    subgraph CF["Cloudflare account (mine)"]
+        W["Worker mgt3745-final<br/>GET /entries<br/>POST /entries<br/>PATCH /entries/:id/status"]
+        DB[("D1 mgt3745-final-entries<br/>table entries, 14 columns")]
+    end
+    subgraph DEV["My machine and Codespace"]
+        ED["Editor and terminal"]
+        CLI["wrangler 4.160.1<br/>holds my Cloudflare login token"]
+    end
+    CLAUDE["Claude chat (Anthropic)<br/>only text I paste"]
+
+    PAGES -- "page files" --> PG
+    PG -- "POST: chair name, position, initiative, title, date, type, extra fields" --> W
+    W -- "GET: every entry, to any caller" --> PG
+    W -- "prepared statements with bind()" --> DB
+    CLI -- "deploy, schema, export" --> W
+    CLI -- "schema and exports" --> DB
+    ED -- "git push" --> REPO
+    REPO -- "publishes main" --> PAGES
+    ED -. "pasted text" .-> CLAUDE
+```
+
+The HW4 Worker (mgt3745-hw4) is still deployed for my earlier homework. The page stopped calling it on 2026-11-30, and it is not in the diagram.
+
+## Components
+
+| Component | Runs on | Source | Operated by |
+|---|---|---|---|
+| Page | A visitor's browser, served by GitHub Pages | index.html, app.js, and styles.css at the repository root | I publish it. GitHub serves it. |
+| Worker | Cloudflare | worker/src/index.js, configured in worker/wrangler.toml | Me |
+| Database | Cloudflare D1, database mgt3745-final-entries, bound as DB | schema.sql, one table with 14 columns | Me |
+| Deploy tool | My machine and the Codespace | wrangler 4.160.1, pinned in package.json | Me |
+| Evals | My machine, against a local Worker and a local database | evals/worker.test.js, evals/fixtures/, evals/queries/ | Me |
+
+How to deploy, in what order the page and the Worker change, and how to roll back are in docs/DEPLOY.md.
+
+## Trust Boundary
+
+Each crossing answers three questions: what crosses, to whom, and who is accountable. I am accountable for every one.
+
+| # | Crossing | What crosses | To whom, and under what terms |
+|---|---|---|---|
+| 1 | Browser to Worker (write) | Chair name, chair position, initiative, update title, event or deadline date, update type, and the extra fields for that type (start time, location, amount, payment method, attire details). Anyone who opens the page can send it, because there is no login. | Cloudflare, under its free-tier terms, in a region I did not choose. Cloudflare logs request metadata, including IP address and timestamp, by default. |
+| 2 | Worker to browser (read) | Every stored entry, to any caller. The Worker allows every origin (CORS "*"), so any page can call it. | Whoever holds the Worker's URL, which is in the public repository. |
+| 3 | Worker to D1 | The same fields, through prepared statements with bind(). | The D1 database in my Cloudflare account. There is no delete endpoint. An entry leaves only when I drop the table or edit the database with wrangler. |
+| 4 | Me to Cloudflare, through wrangler | Worker code, the schema, and database exports. My login token is stored by wrangler on my machine, outside the repository. The export file backup.sql is git-ignored. | Cloudflare, under my account. |
+| 5 | Me to GitHub | All code, documents, and history, in a public repository. GitHub Pages publishes the files on main to the public. | GitHub, under my account. |
+| 6 | Me to Anthropic (Claude chat) | Repository text and terminal output that I paste. Nothing is automatic. Claude cannot read the repository, Cloudflare, or my machine. No key, token, or chapter data is pasted on purpose. Exception: on 2026-11-12 I pasted wrangler output that showed my Cloudflare account id, my school email, and the token's permission scopes, but no token value, plus a one-hour signed download link for a test-data export that has since expired. | Anthropic, under the terms of my claude.ai account. Record: docs/DDR-002.md. |
+| 7 | Me to GitHub Copilot | Repository contents, as context, while Copilot is on. It is installed in the dev container and has been off for this workspace since 2026-11-27. It ran for Audit 1 on 2026-11-23 (docs/DDR-005.md) and drafted one statement in HW4 (HW5 DDR-002). | GitHub and the model vendor behind Copilot, under my GitHub account. |
+
+What does not cross:
+- The product calls no model, so no user data goes to an AI vendor.
+- The Worker reads no secret. worker/wrangler.toml holds a database id, which is an address and not a credential.
+- Nothing from the HW4 database is in this system. The final database was created fresh.
+
+## Controls: instruction or structure
+
+A structure is enforced by the code or the platform. An instruction is a rule that a person has to follow.
+
+| Control | Type | What enforces it | The gap |
+|---|---|---|---|
+| SQL values reach the database through bind() | Structure | Every query in worker/src/index.js that takes a value uses prepare().bind(). The rule behind it is STANDARDS.md rule 9. | No eval tests injection. F-07-5 is checked by reading the handler. |
+| Required fields, update type, and date are checked | Structure | The Worker returns a 400 before it writes (F-06-2 to F-06-4, checked by npm test). | The page's own checks are a convenience and the server is the control. |
+| Only the chair who posted can change an update's status | Structure, weak | The Worker compares the submitted name with the stored name (F-07-3). | It is a name comparison, so anyone who knows the name can change that status. |
+| Who can read or post | No control | Anyone with the link can read every entry and post one. | Recorded in docs/ADR-001.md. Authentication is the fix, and it comes before any use beyond this course. |
+| User text goes in with textContent | Instruction | STANDARDS.md rule 5 and context/CLAUDE.md. | Nothing tests it. |
+| No credential in the repository | Structure for the Worker and wrangler, instruction elsewhere | The Worker reads no secret. wrangler keeps my token in my home directory. .gitignore lists .dev.vars and backup.sql. | Nothing scans the history. |
+| The evals never write to production | Instruction | README.md and context/EVALS.md say to run them against a local Worker and database. | Nothing stops API= from naming the production URL. I did that once on purpose on 2026-11-30, 25 of 25, before launch. A guard that refuses a production URL would make it a structure. It is not built. |
+| A DDR exists before a tool is used | Instruction | The DDR rule in context/CLAUDE.md and the course brief. | Broken before 2026-11-21. docs/DDR-004.md was written after the work. |
+| What Claude can reach | Structure | Claude has no access to the repository, Cloudflare, or my machine. Its output reaches the repository only when I paste and commit it. | I could paste anything, so what crosses depends on my care. |
+| Copilot stays off | Instruction (a per-workspace setting) | Disabled for this workspace since 2026-11-27. | A new Codespace turns it back on. |
+
+## What a builder can do without my approval
+
+- Claude: nothing reaches the repository, Cloudflare, or production unless I paste it and run the command myself.
+- Copilot: it can only suggest code in my editor while it is on. It is off for this workspace.
+- bolt.new and Google AI Studio (HW5 and HW6, not used in this project): both wrote to a live Worker during generation without being asked (HW5 DDR-001 and the error log in context/EVALS.md). That is why the evals run against a local database.
+- No builder holds a Cloudflare token or can deploy.
+
+## Limits and negative consequences
+
+- Anyone with the link can read every entry and post one, and a status change checks only a name.
+- No page or endpoint edits or deletes an entry. A mistaken post stays until the table is recreated.
+- The page needs a live connection and does not work offline.
+- Only an instruction keeps test rows out of production.
+- The schema file and the database can drift apart. It happened with the status column (found 2026-11-12). F-06 added five columns, and I recreated the production table from schema.sql on 2026-11-30 and checked it with PRAGMA table_info.
+- Free-tier limits apply to Workers and D1 (context/TOOLS.md).
+
+---
+
+## Carried forward from HW3 and HW4
+
+The records below are my HW3 and HW4 work, kept as written. The HW3 records describe the first build, which kept entries in localStorage. The HW4 records move entries to Cloudflare D1. Their headings were relabeled on 2026-11-30 so they cannot be confused with docs/ADR-001.md, and the Gate totals in them were corrected to 79, 47, and 40 in an Audit 1 fix.
+
+## HW3 Gate (carried forward)
 
 **Feature:** F-01/F-02, a chair submits a time-sensitive update through a form; the system logs it with a timestamp and displays it in a current-items view, split by submission recency.
 
@@ -26,7 +132,7 @@ Status: ACTIVE in Module 4.
 
 **Result:** AI-assisted wins, narrowly over Hand-built. Existing-service is clearly out, mostly because no generic template is likely to match the specific service that I require to help my chapter run smoother.
 
-## The Gate: HW4 rerun
+## HW4 Gate (carried forward)
 
 Where should entries live now that they must survive a cleared cache?
 
@@ -40,7 +146,7 @@ Where should entries live now that they must survive a cleared cache?
 | Fit to spec | 5 | 5, the assignment requires this exact thing, a Worker + D1 built by hand this week, so fit is essentially guaranteed by requirement | 2, estimated, a hosted BaaS wasn't what the assignment specified, would likely require justifying a deviation | 2, estimated, the assignment explicitly frames this week's hand-build as separate from and prerequisite to any Delegate decision |
 | **Weighted total** | | **79** | **47** | **40** |
 
-## ADR-002: Entries move from localStorage to Cloudflare D1
+## HW4 ADR-002 (carried forward): Entries move from localStorage to Cloudflare D1
 
 **Status:** Accepted
 **Supersedes:** ADR-001
@@ -70,7 +176,7 @@ Also worth noting: CORS is left open (`access-control-allow-origin: "*"`) rather
 ### Revisit trigger
 Revisit this decision if the chapter's usage grows past what the free tier comfortably handles, if a real need for deleting or editing entries emerges, or if I gain enough experience with a Delegate-hosted option to score its Inspectability honestly rather than as an estimate.
 
-## ADR-001
+## HW3 ADR-001 (carried forward)
 
 Title and date: ADR-001, 2026-09-17: Build the F-01/F-02 submission-and-log feature assisted by AI rather than buy an existing service or manually build out every feature.
 Status: Superseded by ADR-002
