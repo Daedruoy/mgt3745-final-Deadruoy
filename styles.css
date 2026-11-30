@@ -106,3 +106,13 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border: 2px solid var(
   outline-offset: 3px;
 }
 .mark-complete-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+
+/* F-06: the extra fields that appear for the chosen update type. */
+.extras {
+  margin-top: 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-old-gold);
+}
+.update-details { font-size: 0.85rem; color: var(--color-meta-text); display: block; margin-top: 0.2rem; }
+/* Contrast: #6b5015 on #f7f1de = 7.04:1, same as .update-meta. */

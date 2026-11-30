@@ -32,6 +32,41 @@
       </select>
       <p id="initiative-error" role="alert"></p>
 
+      <label for="update-type-select">Update type</label>
+      <select id="update-type-select" name="updateType" aria-describedby="update-type-error">
+        <option value="">Select one</option>
+        <option value="event">Practice or event</option>
+        <option value="dues">Dues</option>
+        <option value="attire">Attire</option>
+      </select>
+      <p id="update-type-error" role="alert"></p>
+
+      <div id="extras-event" class="extras" hidden>
+        <label for="start-time-input">Start time</label>
+        <input id="start-time-input" name="startTime" type="time" aria-describedby="start-time-error">
+        <p id="start-time-error" role="alert"></p>
+
+        <label for="location-input">Location</label>
+        <input id="location-input" name="location" type="text" aria-describedby="location-error" autocomplete="off">
+        <p id="location-error" role="alert"></p>
+      </div>
+
+      <div id="extras-dues" class="extras" hidden>
+        <label for="amount-input">Amount</label>
+        <input id="amount-input" name="amount" type="text" aria-describedby="amount-error" autocomplete="off">
+        <p id="amount-error" role="alert"></p>
+
+        <label for="payment-method-input">How to pay</label>
+        <input id="payment-method-input" name="paymentMethod" type="text" aria-describedby="payment-method-error" autocomplete="off">
+        <p id="payment-method-error" role="alert"></p>
+      </div>
+
+      <div id="extras-attire" class="extras" hidden>
+        <label for="attire-details-input">What to wear</label>
+        <input id="attire-details-input" name="attireDetails" type="text" aria-describedby="attire-details-error" autocomplete="off">
+        <p id="attire-details-error" role="alert"></p>
+      </div>
+
       <label for="update-title-input">Update</label>
       <p id="update-title-help">Enter 1–200 characters. Say what's happening and what a brother needs to do.</p>
       <input id="update-title-input" name="updateTitle" type="text" aria-describedby="update-title-help update-title-error" autocomplete="off">
@@ -41,6 +76,7 @@
       <input id="event-date-input" name="eventDate" type="date" aria-describedby="event-date-error">
       <p id="event-date-error" role="alert"></p>
 
+      <p id="form-error" role="alert"></p>
       <button type="submit">Post update</button>
       <p id="save-status" role="status" aria-live="polite"></p>
     </form>

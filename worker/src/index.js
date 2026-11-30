@@ -15,6 +15,22 @@ const CORS = {
   "access-control-allow-methods": "GET, POST, PATCH, OPTIONS",
   "access-control-allow-headers": "content-type",
 };
+// F-06 (docs/DDR-006.md): what a complete update needs, by type. The labels
+// are what a 400 names, and the evals in evals/worker.test.js use the same
+// words, so change both together.
+const requiredExtrasByType = {
+  event: [["startTime", "start time"], ["location", "location"]],
+  dues: [["amount", "amount"], ["paymentMethod", "payment method"]],
+  attire: [["attireDetails", "attire details"]],
+};
+
+// A real calendar date in YYYY-MM-DD form. Date alone rolls 2026-02-30 over
+// to March, so the date is rebuilt and compared with the input.
+function isRealDate(text) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+  const parsed = new Date(text + "T00:00:00Z");
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === text;
+}
 
 export default {
   async fetch(request, env) {
@@ -71,22 +87,57 @@ async function handle(request, env) {
       ["updateTitle", "update title"],
       ["eventDate", "event date"],
     ];
-    for (const [key, label] of requiredFields) {
+      for (const [key, label] of requiredFields) {
       if (!body[key] || typeof body[key] !== "string" || body[key].trim() === "") {
         return new Response(`${label} required`, { status: 400, headers: CORS });
       }
     }
 
+    // F-06-4: the date must be a real calendar date.
+    if (!isRealDate(body.eventDate.trim())) {
+      return new Response("event date must be a real date in YYYY-MM-DD form", { status: 400, headers: CORS });
+    }
+
+    // F-06-2 and F-06-3: the type is required and must be one of the known
+    // types, and each type has fields it cannot be saved without.
+    if (typeof body.updateType !== "string" || body.updateType.trim() === "") {
+      return new Response("update type required", { status: 400, headers: CORS });
+    }
+    const updateType = body.updateType.trim();
+    if (!Object.hasOwn(requiredExtrasByType, updateType)) {
+      return new Response("update type must be event, dues, or attire", { status: 400, headers: CORS });
+    }
+    for (const [key, label] of requiredExtrasByType[updateType]) {
+      if (typeof body[key] !== "string" || body[key].trim() === "") {
+        return new Response(`${label} required`, { status: 400, headers: CORS });
+      }
+    }
+
+    // Fields that belong to other types are stored as null, not copied.
+    const extra = key => (
+      requiredExtrasByType[updateType].some(([wanted]) => wanted === key)
+        ? body[key].trim()
+        : null
+    );
+
     const { results } = await env.DB.prepare(
-      `INSERT INTO entries (chair_name, chair_position, initiative, update_title, event_date)
-       VALUES (?, ?, ?, ?, ?)
-       RETURNING id, chair_name, chair_position, initiative, update_title, event_date, created_at`
+      `INSERT INTO entries (chair_name, chair_position, initiative, update_title, event_date,
+                            update_type, start_time, location, amount, payment_method, attire_details)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       RETURNING id, chair_name, chair_position, initiative, update_title, event_date, created_at, status,
+                 update_type, start_time, location, amount, payment_method, attire_details`
     ).bind(
       body.chairName.trim(),
       body.chairPosition.trim(),
       body.initiative.trim(),
       body.updateTitle.trim(),
-      body.eventDate.trim()
+      body.eventDate.trim(),
+      updateType,
+      extra("startTime"),
+      extra("location"),
+      extra("amount"),
+      extra("paymentMethod"),
+      extra("attireDetails")
     ).all();
 
     return Response.json(results[0], { status: 201, headers: CORS });
