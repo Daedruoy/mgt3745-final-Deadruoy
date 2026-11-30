@@ -1,7 +1,6 @@
 (() => {
   'use strict';
 
- //  const API = "https://mgt3745-hw4.princemuteteke.workers.dev";
   const API = "https://mgt3745-final.princemuteteke.workers.dev";
   const twoWeeksInMs = 14 * 24 * 60 * 60 * 1000;
 
