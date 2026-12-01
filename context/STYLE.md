@@ -1,21 +1,6 @@
-# Tokens: what a machine reads. Replace every value with one pulled from the
-# interface you admire. Guess the hex; precision is HW5's problem.
-color-primary: "#0D0D0D"
-color-accent: "#A8842C"
-color-background: "#F7F1DE"
-color-text: "#0D0D0D"
-font-body: "Arial"
-font-heading: "Arial"
-font-size-min: 14px
-space-unit: 8px
-radius: 4px
----
-
 # STYLE.md
 
-Tokens above, rationale below. The frontmatter is what a machine reads; this
-body is what a human reads. One sentence per token. "Looks clean" is fog;
-"gold fails contrast on white at body size" is at altitude.
+The tokens moved to context/DESIGN.md on 2026-12-01 (Audit 1). This file keeps the rationale and the refusals. The rationale below names the original tokens, and DESIGN.md holds their values as styles.css uses them, including the gaps between the two.
 
 ## Rationale
 
