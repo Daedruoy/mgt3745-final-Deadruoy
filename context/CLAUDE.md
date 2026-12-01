@@ -1,19 +1,45 @@
-# Canonical agent instructions
+# CLAUDE.md
 
-Status: ACTIVE in Module 3. Read context/STANDARDS.md and the selected scope in FEATURES.md before editing. STANDARDS.md is normative; report and repair conflicting instruction wording.
+Status: current as of 2026-12-01. Read context/STANDARDS.md and the rows you are touching in context/FEATURES.md before editing. STANDARDS.md is normative. If this file conflicts with it, report the conflict and repair the wrong one, and do not choose silently.
 
-This page is a prototype of a chapter management tool for Nu Mu, the Georgia Tech chapter of Alpha Phi Alpha Fraternity, Inc. It exists so a chair can submit a time-sensitive update and have it logged with a timestamp and surfaced in a current-items view, so it is not buried once newer messages arrive. Within each list, display updates in reverse-chronological order, most recently submitted first, so a chair posting something new sees it appear at the top rather than needing to scroll past older entries. Use descriptive camelCase names for variables and functions, and kebab-case for file names. Keep HTML, CSS, and JavaScript separate across index.html, styles.css, and app.js; do not use inline styles, and do not add script content to the HTML beyond the single tag that loads app.js. Use lexical scope and avoid creating accidental global variables. Give each JavaScript function a distinct purpose and keep them broadly connected, so that reminder logic, acknowledgment tracking, or chair status updates can be added later without unnecessarily affecting the submit-and-display behavior. Explain significant reasons in comments rather than narrating what the code does, including why sections of HTML, CSS, and JavaScript exist, so another brother or developer inheriting this project can understand and maintain it. Remove temporary debug output before submitting. Insert user text with textContent; do not use innerHTML for it. Label controls and preserve unsaved input after a failed write. Present submitted items only as what a chair actually entered; do not imply an item has been seen or acknowledged by anyone unless that state is explicitly recorded, and do not fabricate urgency or a deadline that was not part of the submitted data. Verify expected behavior before claiming completion. Never invent interview evidence or test results. Leave preview files as previews. Never build SQL by concatenating strings; use prepare(...).bind(...) instead. Never write a credential, token, or key into any file in this repository. Never add a dependency without adding a row to TOOLS.md. Handle failed responses on the page; never throw to the console.
+Agents reach this file through AGENTS.md at the repository root and through .github/copilot-instructions.md. No root CLAUDE.md exists, so Claude Code does not load this file on its own. Read it first.
 
+## What this is
 
+A deployed page where Nu Mu chairs post time-sensitive chapter updates, so a brother who checks the group chat once a day finds them before they are buried. The page (index.html, app.js, styles.css) calls a Cloudflare Worker (worker/src/index.js) backed by one D1 table (schema.sql). The diagram, the Trust Boundary, and the controls are in context/ARCHITECTURE.md.
 
-Root CLAUDE.md imports this file for Claude Code. VS Code Copilot uses the separate .github/copilot-instructions.md adapter. A location under /context alone is not a guarantee of automatic discovery.
+## Rules specific to this project
 
-## Colleague Test
+Code conventions live in STANDARDS.md and are not repeated here.
+
+1. Display order: within each list, show the most recently submitted update first, so a chair who posts sees it at the top. Known gap, 2026-12-01: as built, the list is oldest first. GET /entries orders by id ascending and app.js appends in that order. No row in FEATURES.md and no eval checks the order yet. Do not change the order without a FEATURES.md row and an eval.
+2. Show submitted items only as what a chair entered. Do not imply an update was seen or acknowledged unless that is recorded, and do not invent urgency or a deadline.
+3. The F-06 field names and labels are shared by three files: requiredExtrasByType in worker/src/index.js, extrasByType in app.js, and requiredExtras in evals/worker.test.js. The Worker's 400 messages use the labels, and the evals check them. Change all three together.
+4. schema.sql and the databases change together. After a schema change, recreate the local database from schema.sql and check it with PRAGMA table_info(entries). A deployed Worker that writes a column the table lacks fails every post.
+5. Never run the evals against the production Worker or a database that holds real updates. They write rows. Use a local Worker and a local database (context/AGENTS.md).
+6. Never run a deploy, a rollback, or any wrangler command with --remote. A human runs those, and the order of changes is in docs/DEPLOY.md.
+7. Never add a dependency without a row in context/TOOLS.md first.
+8. Never invent interview evidence, user quotes, test results, dates, or numbers. Every number and date in a file traces to a command output, a file, or a page.
+9. Do not edit files in context/ unless the task names them. Changes go through a pull request.
+
+## The DDR rule
+
+Before using output from any tool that writes more than a line or two, commit its Delegation Disclosure Record in docs/, named DDR-NNN.md, and add a row to docs/DDR-LOG.md. Record the tool and model, what information crossed to the tool, who is accountable, and how the output was verified, and finish the Outcome section afterward. An assistant that helped build a feature is not its only grader.
+
+## When we disagree about AI use
+
+Report the conflict to me, align the code to STANDARDS.md, and update the file that is wrong. Task-specific rules, layout limits, and commit message wording go in the task prompt, not here.
+
+## Record carried forward from HW3
+
+The Colleague Test below is my HW3 work, kept as written.
+
+### Colleague Test
 
 **Reviewer:** Aaron
 
 **What they understood correctly:** They correctly identified this as a system handling time-sensitive updates for the Nu Mu chapter, and described most of the rules as clear and effective for Claude to follow without further explanation.
 
-**What they misunderstood or asked about:** They asked how newer updates are ordered in the current-items view, specifically whether new entries appear above or below existing ones, and whether the list is sorted by timestamp at all. 
+**What they misunderstood or asked about:** They asked how newer updates are ordered in the current-items view, specifically whether new entries appear above or below existing ones, and whether the list is sorted by timestamp at all.
 
 **Revision made:** Added a line to CLAUDE.md specifying that updates display in reverse-chronological order, most recent first, within their current or older grouping, so an agent extending this feature later doesn't have to guess or introduce an inconsistent order.
