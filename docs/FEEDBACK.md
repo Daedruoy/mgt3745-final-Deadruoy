@@ -19,4 +19,6 @@ Counts from the sessions (3 users: 2 observed in person, 1 through screenshots):
 - 2 of 3 wanted the details of one event in a single update (the chair and the commuter).
 - 1 of 3 could not find the title field, 1 of 3 was unsure how the status was shown, 1 of 3 expected a login, and 1 of 3 asked to assign tasks to people.
 
+Leading-indicator window (docs/DECISION-001.md): it started at the first post, 2026-12-01 13:01:47 UTC (8:01 AM Eastern), and ends 2026-12-08 13:01:47 UTC. The three posts so far are the social chair's test posts from his observed session on 2026-12-01 (event at 13:01:47, dues at 13:02:58, attire at 13:03:31). They meet the threshold of 3 as a test, not as organic use. Updates anyone posts after them count the same way. The query is evals/queries/updates-first-7-days.sql.
+
 Disappointment question: "How would you feel if you could no longer use this?" Very / somewhat / not disappointed.
