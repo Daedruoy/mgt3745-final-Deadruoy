@@ -1,6 +1,6 @@
 # Standards
 
-Status: ACTIVE in Module 3. Adapt these rules to your feature and follow them.
+Status: current as of 2026-12-01. These rules apply to the page, the Worker, and the evals.
 
 1. Use descriptive camelCase identifiers, for example currentItems or logUpdate. Short conventional event/index names are acceptable when their role is obvious; arbitrary minimum name lengths are unnecessary. Use kebab-case for file names.
 2. Separate HTML, CSS, and JavaScript into index.html, styles.css, and app.js. No inline styles in HTML, and no script content in the HTML beyond the single tag that loads app.js. Use lexical scope; do not create accidental global variables.
@@ -13,6 +13,8 @@ Status: ACTIVE in Module 3. Adapt these rules to your feature and follow them.
 9. User values reach SQL through bind(), never string concatenation.
 10. No credential in the repository. Database ids are addresses and may appear in wrangler.toml.
 11. A failed request is shown to the user on the page and is never thrown in the console.
+12. The schema file and the databases change together. After a change to schema.sql, recreate the local database from it, check it with PRAGMA table_info(entries), and recreate the production table in the same step as the deploy. A deployed Worker that writes a column the table lacks fails every post. The status column was missing from schema.sql and was found only when a test failed on 2026-11-12.
+13. A test or a tool never writes to a database that holds real updates. The evals write rows, so they run against a local Worker and a local database. Builders wrote to a live Worker during generation in HW5 (context/EVALS.md, the carried-forward error log).
 
 
 
