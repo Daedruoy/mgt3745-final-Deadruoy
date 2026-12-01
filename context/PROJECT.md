@@ -24,6 +24,8 @@ The guardrail protects the rule that the tool adds near-zero extra burden. F-06 
 
 **What these measures can and cannot show.** Three users can show problem-solution fit and nothing stronger. The users are brothers I know, so their answers may run kind. The baseline is three incidents from two interviews, which is not a rate, so a result of 0 is encouraging and not proof. The page has no login, so anyone with the link can read and post. That limit is recorded in docs/ADR-001.md.
 
+**CAIEA domain.** Communication. The problem is the format and place in which time-sensitive chapter information is shared. In my interviews, a practice time and a dues message in a casual chat reached a commuting brother too late or incomplete (INT-01), and a stepshow date shared verbally was printed wrong in the newsletter (INT-02). The tool changes where an update lives and what it must contain (context/FEATURES.md, F-01, F-02, and F-06). Real users on 2026-12-01 said they would still check the group chat first for a pressing update (docs/FEEDBACK.md), which is evidence about the format and not about the domain.
+
 ## 1. Candidate Problem
 
 My fraternity, the Nu Mu chapter of Alpha Phi Alpha Fraternity, Inc., is expected to consistently meet high standards in fulfilling obligations both within the chapter and outside it, such as national/regional requirements, homecoming stepshows, the Scholarship pageant, and general school events. Still, brothers' capacity, time, and energy are finite and consistently shrinking as school ramps up and personal matters become involved.
