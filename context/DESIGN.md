@@ -43,7 +43,7 @@ It may appear only on an error message or an invalid field. It may not mark a de
 
 1. STYLE.md set a minimum text size of 14px. styles.css uses 0.85rem for the posted-by line, the details line, and the status badge, which is 13.6px at the default size.
 2. STYLE.md set a radius of 4px. styles.css uses 0.3rem, about 4.8px at the default size, and this file follows the CSS.
-3. styles.css uses a raw #fff for the input background and the button hover text. It is not a token.
+3. styles.css uses a raw #fff in three places: the input background (line 30) and the hover text of the button and of .mark-complete-btn (lines 44 and 103). It is not a token.
 4. The Pending badge is small and outlined, while the Mark completed button is large and gold. During the observed session on 2026-12-01 the Secretary was unsure whether a highlighted Mark completed button meant the update was completed (docs/FEEDBACK.md).
 
 None of these is fixed here. The page changes after the observation window closes on 2026-12-08.
