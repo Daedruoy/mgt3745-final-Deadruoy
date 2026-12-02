@@ -3,8 +3,7 @@
 **One sentence:** A web page where Nu Mu chairs post time-sensitive chapter updates in one official place, so brothers stop missing times and dates that were shared in group chats.
 
 **Deployed:** Page: https://daedruoy.github.io/mgt3745-final-Deadruoy/ (GitHub Pages). API: https://mgt3745-final.princemuteteke.workers.dev (Cloudflare Worker and D1).
-**Status:** Working. The API passes 25 of 25 evals against the deployed Worker (2026-11-30). The F-06 form and the Worker are live together. The three observed users have not yet used it, so the success measures in context/PROJECT.md are not yet measured.
-
+**Status:** Working and live. The API passes 25 of 25 evals against the deployed Worker (2026-11-30). Three real users were observed on 2026-12-01 (docs/FEEDBACK.md). The 7-day observation window closes on 2026-12-08, and the decision in docs/DECISION-001.md is resolved after that.
 **Hours spent:** 4
 
 ## See It Work
@@ -55,6 +54,7 @@ Roll the Worker back with `npx wrangler rollback <version id> --config worker/wr
 | Scaffold audits | [docs/AUDIT.md](docs/AUDIT.md) |
 | Deployment notes | [docs/DEPLOY.md](docs/DEPLOY.md) |
 | Self-review with Homogenization Check | [docs/SELF-REVIEW.md](docs/SELF-REVIEW.md) |
+| Judgment eval (two graders) | [evals/judgment.md](evals/judgment.md) |
 
 ## AI Use
 
