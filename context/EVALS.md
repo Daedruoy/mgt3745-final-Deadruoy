@@ -31,15 +31,15 @@ How each F-06 and F-07 row is checked. "Test" means a case in evals/worker.test.
 | F-01/F-02-2: a missing field gives a 400 naming it | test | evals/worker.test.js, "POST with only chairName is 400" |
 | F-01/F-02-3: current and older sections | human | Checked on 2026-09-23, in the verification table in context/FEATURES.md. The screenshot was not carried into this repository. |
 | F-07-1: a chair marks their own update completed | test | evals/worker.test.js, "PATCH then GET reflects it" |
-| F-07-2: status shown beside each update | judgment | Graded with the F-06 page behavior |
+| F-07-2: status shown beside each update | judgment | evals/judgment.md, graded 2026-12-02 |
 | F-07-3: a different chair is rejected with a 403 | test | evals/worker.test.js, "mismatched chairName is 403" |
 | F-07-4: an invalid status gives a 400 | test | evals/worker.test.js, "invalid status is 400" |
 | F-07-5: the endpoint binds its parameters | human | worker/src/index.js, PATCH /entries/:id/status handler, read by hand |
-| F-06-1: the form shows the extra fields for the chosen type | judgment | Graded on the deployed page |
+| F-06-1: the form shows the extra fields for the chosen type | judgment | evals/judgment.md, graded 2026-12-02 |
 | F-06-2: a missing type or field gives a 400 naming it, and nothing is stored | test | evals/worker.test.js, new, written before the F-06 code |
 | F-06-3: an unknown type gives a 400 | test | evals/worker.test.js, new, written before the F-06 code |
 | F-06-4: a date that is not a real YYYY-MM-DD date gives a 400 | test | evals/worker.test.js, new, written before the F-06 code |
-| F-06-5: a rejected submission keeps what the chair typed and shows the message | judgment | Graded on the deployed page |
+| F-06-5: a rejected submission keeps what the chair typed and shows the message | judgment | evals/judgment.md, graded 2026-12-02 |
 | F-06-6: a passing submission is stored and shown with its extra fields | test and judgment | The store is a new case in evals/worker.test.js. The display is graded on the page. |
 | F-06-7: an entry stored before F-06 shows without extra fields and is not marked incomplete | test | A new case in evals/worker.test.js, with a legacy row inserted directly into the local database |
 
