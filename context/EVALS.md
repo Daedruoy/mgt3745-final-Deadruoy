@@ -55,6 +55,15 @@ Failures observed in this project, counted, sorted by count. These rows were add
 | schema.sql lacked the status column the Worker writes | 1 | Carried-forward HW4 and HW5 code, found by npm test on 2026-11-12 | schema drift |
 | Copilot returned findings instead of the requested table, and assigned verdicts the prompt forbids | 1 | Copilot (docs/DDR-005.md) | tool |
 | The Cloudflare login token expired during a database export (authentication error 10000) | 1 | Environment | tooling |
+| A raw #fff count in styles.css stated as two where the file has three | 1 | Claude draft, caught by grep (PR 26) | verification |
+| A file created as Judgment.md and added as judgment.md never reached the repository, and a pointer to it dangled until the fix merged on 2026-12-02 | 1 | Me, caught on 2026-12-02 | verification |
+| A pasted Worker edit dropped the closing brace of the POST block, and the build failed | 1 | Claude's replacement instruction, fixed by hand | tool |
+| GitHub Pages showed "being built" and the site returned 404 until a push to main started the first build (2026-11-30) | 1 | Environment | tooling |
+| A Codespace port was private, so the page could not reach the Worker (a 302 sign-in redirect), and a stopped Worker then returned a 502 (2026-11-29 to 2026-11-30) | 1 | Environment | tooling |
+| The title field is labeled "Update", and the social chair could not find where to type a title (2026-12-01 session) | 1 | Real-user session | interface |
+| The Pending badge is small beside a large gold Mark completed button, and the Secretary was unsure whether the update was completed (2026-12-01 session) | 1 | Real-user session | interface |
+| A user expected to log in to use the page, and the page has no login (2026-12-01 session) | 1 | Real-user session | interface |
+| F-06-1 says the page marks the extra fields required, and the page does not mark them before submission. Both graders gave Pass, and the second grader's own evidence describes the gap (2026-12-02) | 1 | Judgment eval (evals/judgment.md) | specification |
 
 Most frequent category: claims without a traceable source. The response so far is that every number and date in a draft is traced to a command output, a file, or a page, and anything that cannot be traced comes out (the verification plan in docs/DDR-002.md).
 
