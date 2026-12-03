@@ -14,3 +14,13 @@ Written 2026-12-03, before the observation window closes on 2026-12-08. The RAT 
 
 ## Homogenization Check
 What about this deliverable could AI not have generated without you? Point to evidence: the Gate decisions, DDR rationale, the RAT, your real users, your decision memo.
+
+Written 2026-12-03, before the observation window closes. The part that depends on the decision is written after 2026-12-08.
+
+**What I decided.** I decided the product's features from what would benefit my chapter most and what closely resembled how the chapter actually works. The evidence is the two interviews in context/USERS.md and the Kano table in context/FEATURES.md.
+
+**What I did not catch myself.** I did not find an error in a draft by reading it. The errors listed in docs/DDR-001.md and docs/DDR-002.md surfaced when I ran checks, most of them suggested by Claude or by the Copilot audit: recomputing the Gate totals, a search of styles.css, the Marketplace pages, and the Node release schedule.
+
+**What my users did that no draft predicted.** The Secretary asked to assign tasks to people (docs/FEEDBACK.md).
+
+**The decision.** The decision on the stop rule in docs/DECISION-001.md is written after the observation window closes on 2026-12-08. It is mine, and I make it from the raw notes in docs/FEEDBACK.md.
