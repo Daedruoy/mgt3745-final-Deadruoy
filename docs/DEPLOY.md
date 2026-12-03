@@ -1,10 +1,10 @@
 # Deployment Notes
 
-Last updated 2026-11-30. Deployed from the main branch.
+Last updated 2026-12-02. Deployed from the main branch.
 
 ## Front end
 
-GitHub Pages from the main branch, root folder. URL: https://daedruoy.github.io/mgt3745-final-Deadruoy/ (set up on 2026-11-30, see the checks below).
+GitHub Pages from the main branch, root folder. URL: https://daedruoy.github.io/mgt3745-final-Deadruoy/ (live on 2026-11-30). The repository carries an empty .nojekyll file at the root, so Pages publishes the files as they are and does not run a Jekyll build. Pages started its first build only after a push to main, so after turning it on, push a commit and check the Actions tab for a pages build and deployment run.
 
 ## Worker
 
@@ -12,7 +12,7 @@ Worker name: mgt3745-final. URL: https://mgt3745-final.princemuteteke.workers.de
 
 ## From a clean checkout
 
-Not yet run from a fresh clone. The steps below come from the commands I ran on 2026-11-30, and I run them from a clean clone before the final submission and record the result here.
+Run in two parts. On 2026-12-02 I ran the local part from a fresh clone, and it is recorded below. The steps that use a Cloudflare account (3 to 9) have not been run by anyone but me, in my own account, and I have not run them in a second account. The steps below come from the commands I ran on 2026-11-30.
 
 1. `git clone https://github.com/Daedruoy/mgt3745-final-Deadruoy.git` and `cd mgt3745-final-Deadruoy`.
 2. `npm install`. It installs wrangler 4.160.1, pinned in package.json, with the lockfile.
@@ -23,8 +23,20 @@ Not yet run from a fresh clone. The steps below come from the commands I ran on 
 7. Deploy: `npm run deploy`. It prints the Worker URL and a version id.
 8. Check it: `curl -s <Worker URL>/entries` prints `[]`, and a POST with only a chairName returns `chair position required`.
 9. Test it once: load the legacy fixture with `npx wrangler d1 execute mgt3745-final-entries --remote --file=evals/fixtures/legacy-entry.sql --config worker/wrangler.toml`, run `API=<Worker URL> npm test` and expect 25 passing, then wipe the test rows (step 11).
-10. Point app.js line 4 at your Worker URL, and turn on GitHub Pages (Settings, Pages, deploy from the main branch, root folder).
+10. Point app.js line 4 at your Worker URL, then turn on GitHub Pages (Settings, Pages, deploy from the main branch, root folder). The .nojekyll file is already in the repository. If no build appears in the Actions tab, push a commit to main.
 11. Wipe the database before the first real user by dropping the table and recreating it from schema.sql. Do not run the tests against a database that holds real updates, since they write about 20 rows.
+
+## Local check from a fresh clone
+
+Run on 2026-12-02 in a throwaway folder, with no Cloudflare account and nothing against production. Every wrangler command used --local, and each one printed "Resource location: local".
+
+1. Cloned the repository. The latest commit was 9aa081e (the merge of pull request 34).
+2. `npm install` on Node 22.23.4 added 40 packages and audited 41, and `npx wrangler --version` printed 4.160.1. The tracked-files check found no backup.sql, .dev.vars, or .env file.
+3. Every relative link in README.md resolved to a file in the clone.
+4. Created the local table and loaded the fixture: `npx wrangler d1 execute mgt3745-final-entries --local --file=schema.sql --config worker/wrangler.toml`, then the same command with `--file=evals/fixtures/legacy-entry.sql`.
+5. Started the Worker with `npm run dev` in one terminal, and ran `API=http://localhost:8787 npm test` in another. Result: 25 tests, 25 passing, in under a second.
+
+Not covered by this check: a deploy to an account other than mine, and the page served from GitHub Pages in that account.
 
 ## Order of changes
 

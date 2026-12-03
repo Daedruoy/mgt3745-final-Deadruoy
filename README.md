@@ -18,20 +18,26 @@ Nu Mu chairs, and the brothers who read their updates. A chair needs to post a t
 
 ## Run It
 
+The evals write rows, so run them against a local Worker and a local database, never against the deployed Worker or a database that holds real updates.
+
 ```bash
 npm install
 
-# Start the Worker locally, in its own terminal (port 8787)
+# Create the local table and load one pre-F-06 row (needed by one test)
+npx wrangler d1 execute mgt3745-final-entries --local --file=schema.sql --config worker/wrangler.toml
+npx wrangler d1 execute mgt3745-final-entries --local --file=evals/fixtures/legacy-entry.sql --config worker/wrangler.toml
+
+# Terminal 1: start the Worker locally (port 8787)
 npm run dev
 
-# Serve the page, in another terminal, then open port 5500 (/index.html)
-python3 -m http.server 5500
+# Terminal 2: run the evals against it (expect 25 passing)
+API=http://localhost:8787 npm test
 
-# Run the evals against a throwaway database, never one that holds real entries
-API=https://mgt3745-final.princemuteteke.workers.dev npm test
+# Terminal 2, optional: serve the page and open port 5500 (/index.html)
+python3 -m http.server 5500
 ```
 
-The API URL is set on line 4 of app.js. The tests POST and PATCH entries, so they write rows. This repository's own database holds only test rows.
+The page calls the deployed Worker by default (line 4 of app.js). To try it against your local Worker, change that line to `http://localhost:8787` and change it back before you commit. In a Codespace, make ports 8787 and 5500 public first, and use the forwarded address for 8787. Deploying is in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Rolling back
 

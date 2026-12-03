@@ -64,6 +64,9 @@ Failures observed in this project, counted, sorted by count. These rows were add
 | The Pending badge is small beside a large gold Mark completed button, and the Secretary was unsure whether the update was completed (2026-12-01 session) | 1 | Real-user session | interface |
 | A user expected to log in to use the page, and the page has no login (2026-12-01 session) | 1 | Real-user session | interface |
 | F-06-1 says the page marks the extra fields required, and the page does not mark them before submission. Both graders gave Pass, and the second grader's own evidence describes the gap (2026-12-02) | 1 | Judgment eval (evals/judgment.md) | specification |
+| DEPLOY.md and the README listed commands that a fresh clone could not run as written: the README test line pointed the evals at the production Worker and left out the local schema and fixture steps (2026-12-02) | 1 | Fresh-clone run | documentation |
+| npm install on a fresh clone reports 3 high severity vulnerabilities, where the sourcing audit recorded 0 on 2026-11-11. The advisories were not inspected. | 1 | Fresh-clone run | dependency |
+| A fresh clone installs 40 packages where the sourcing audit recorded 38 on 2026-11-11. The audit's figure is dated and was not changed. | 1 | Fresh-clone run | dependency |
 
 Most frequent category: claims without a traceable source. The response so far is that every number and date in a draft is traced to a command output, a file, or a page, and anything that cannot be traced comes out (the verification plan in docs/DDR-002.md).
 
