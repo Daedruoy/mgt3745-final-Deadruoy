@@ -1,20 +1,20 @@
 # Nu Mu Chapter Updates
 
-**One sentence:** A web page where Nu Mu chairs post time-sensitive chapter updates in one official place, so brothers stop missing times and dates that were shared in group chats.
+**What it is:** A page where a chapter officer posts an announcement that brothers can't miss, such as a practice time, a dues deadline, or what to wear, so it doesn't get buried in the group chat. It is an announcement board, and not a task or assignment board. It is for the Nu Mu chapter of Alpha Phi Alpha at Georgia Tech.
 
-**Deployed:** Page: https://daedruoy.github.io/mgt3745-final-Deadruoy/ (GitHub Pages). API: https://mgt3745-final.princemuteteke.workers.dev (Cloudflare Worker and D1).
-**Status:** Working and live. The API passes 25 of 25 evals against the deployed Worker (2026-11-30). Three real users were observed on 2026-12-01 (docs/FEEDBACK.md). The 7-day observation window closes on 2026-12-08, and the decision in docs/DECISION-001.md is resolved after that.
-**Hours spent:** 4
+**Try it:** https://daedruoy.github.io/mgt3745-final-Deadruoy/ (GitHub Pages). It is public and has no login, so anything posted there is visible to anyone with the link. The data is stored in a Cloudflare D1 database behind a Cloudflare Worker (https://mgt3745-final.princemuteteke.workers.dev, which returns data and not a page).  
+**Status:** Working and live. The API passes 25 of 25 evals against the deployed Worker (2026-11-30). Three real users were observed on 2026-12-01 (docs/FEEDBACK.md). The 7-day observation window closes on 2026-12-08, and the decision in docs/DECISION-001.md is resolved after that.  
+**Hours spent:** About 40 across the project, which includes the 20 or so since 2026-11-21. FILL
 
 ## See It Work
 
-![The product in use](docs/img/see-it-work.png)
+![The page with the update form, the pending and completed badges, and a list of updates](docs/img/see-it-work.png)
 
-Screenshot of the page running locally against this repository's own Worker, showing its test entries. The submitted page still calls the HW4 Worker, as the Status line says.
+The screenshot shows the page running locally against test entries. Each update has a type (practice or event, dues, or attire), the details that type needs, and a Pending or Completed badge, because the Secretary wanted to see at a glance whether a chair had finished a task.
 
 ## Who It Is For
 
-Nu Mu chairs, and the brothers who read their updates. A chair needs to post a time-sensitive update once, in one official place. A brother who checks the group chat once a day needs to find it before newer messages bury it. Today's alternatives are a casual group chat and word of mouth, and both lose information. In my interviews, a commuting general member missed a Convocation practice time that was shared informally, and the Secretary reported a wrong stepshow practice date in the newsletter because it was shared verbally.
+Chapter chairs who post time-sensitive information, and the brothers who read it. A chair needs to post once, in one official place. A brother who checks the group chat once a day needs to find it before newer messages bury it. Today's alternatives are a casual group chat and word of mouth, and both lose information. In my interviews, a commuting general member missed a Convocation practice time that was shared informally, and the Secretary reported a wrong stepshow practice date in the newsletter because it was shared verbally. In the three user sessions on 2026-12-01, all three said they would still check the group chat first for a pressing update (docs/FEEDBACK.md).
 
 ## Run It
 
