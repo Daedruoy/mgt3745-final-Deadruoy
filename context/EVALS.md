@@ -120,6 +120,9 @@ The riskiest assumption in delegating F-07 to bolt.new is that it will implement
 
 Most frequent categories: unauthorized production writes and STYLE.md token deviations, each appearing across both tools. These are the two failure modes worth prioritizing in future delegation: constrain what a tool can reach (a sandboxed or non-production Worker for testing), and give explicit, closed-set color instructions rather than trusting a tool to infer "stay within these tokens."
 
+Cause: three high findings from npm audit, all one issue in ws (memory exhaustion DoS via unbounded pong responses), reached through wrangler and miniflare. npm audit --omit=dev reports 0, so it is in dev tooling only and not in the deployed Worker.
+Decision: not fixed during the observation window. The only fix is npm audit fix --force, which moves wrangler from the pinned 4.160.1 to 4.171.0. Revisit after 2026-12-08 if the project continues.
+
 ### 5. Evals
 - **Code:** `npm test` with `API=https://mgt3745-hw4.princemuteteke.workers.dev`; 6 tests, 6 passing. Screenshot in README.
 - **Judgment:** docs/JUDGMENT.md, 10 questions, two graders, agreement 100%.
