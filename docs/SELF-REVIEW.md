@@ -24,3 +24,9 @@ Written 2026-12-03, before the observation window closes. The part that depends 
 **What my users did that no draft predicted.** The Secretary asked to assign tasks to people (docs/FEEDBACK.md).
 
 **The decision.** The decision on the stop rule in docs/DECISION-001.md is written after the observation window closes on 2026-12-08. It is mine, and I make it from the raw notes in docs/FEEDBACK.md.
+
+## Stranger test
+
+2026-12-03: failed. The reader called it a Trello-like assignment board, could not say who it was for, and did not find the live page.
+Fix: README top rewritten (PR for branch readme-top).
+Stranger test, 2026-12-04: passed with a different reader. They said it is an announcement board for the chapter's officers, not a task board, and found the live page on GitHub Pages.
