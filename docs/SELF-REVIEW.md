@@ -30,3 +30,20 @@ Written 2026-12-03, before the observation window closes. The part that depends 
 2026-12-03: failed. The reader called it a Trello-like assignment board, could not say who it was for, and did not find the live page.
 Fix: README top rewritten (PR for branch readme-top).
 Stranger test, 2026-12-04: passed with a different reader. They said it is an announcement board for the chapter's officers, not a task board, and found the live page on GitHub Pages.
+
+## Design findings
+
+### Finding 1: status tracking reads as a task board
+What I saw: On 2026-12-03 a stranger who looked at the page and the README said it looked like a Trello-like assignment board and could not say who it was for. The screenshot shows a list of updates with Pending badges and a Mark completed button.
+Why it happened: The Pending badge and Mark completed button come from F-07. I built F-07 because the Secretary wanted to see whether a chair had finished a task. That is task tracking, on a page whose purpose is announcements.
+What it says about the product (your call): F-07 pulls the page toward a task board, which is what the Secretary asked for and not what a brother reading an announcement needs. A brother needs the time, place, amount, or attire. The status badge is for the chair and the Secretary, and it is the most visible thing on the page. The README fix helped a reader who read it. A reader who only sees the page still gets the wrong idea.
+What I would change (your call): Make the type and the key detail (time, amount, or attire) the most prominent part of each update, and make the status badge smaller or visible only to the poster. I would do this after 2026-12-08 and test it with a new stranger.
+Not changed now because: the page is frozen during the observation window.
+
+### Finding 2: required fields are enforced but not marked
+What the requirement said: F-06-1 said each update type shows its required fields and marks them required.
+What is built: The form shows only the fields for the chosen type, and the Worker rejects an update that is missing a required field. The form does not mark any field as required.
+How the eval found it: In evals/judgment.md both graders passed F-06-1 on "present". Reading the document for "marks them required" found no marker in the built form. The finding came from the document-reading evidence.
+Impact on a chair (your call): A chair learns a field is required only after the post fails. With the median post time at 1:16, a rejected post costs a minute or more, and the page gives no hint ahead of time.
+What I would change (your call): Add a visible required marker to each required field for the chosen update type, after 2026-12-08.
+Not changed now because: the page is frozen during the observation window.
