@@ -29,3 +29,4 @@ The second grader read context/PROJECT.md, context/USERS.md, context/FEATURES.md
 4. The second grader's reading of the documents gave an example only for "present" (the README's deployed line). The reading is recorded as given.
 5. Not covered by this eval: the display of the extra fields in the list (F-06-6) and the completed state of an update.
 6. Agreement is 3 of 3, but every grade was Pass, so the eval did not test whether two graders agree on a Partial or a Fail.
+
