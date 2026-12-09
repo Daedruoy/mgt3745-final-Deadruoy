@@ -25,6 +25,8 @@ Written 2026-12-03, before the observation window closes. The part that depends 
 
 **The decision.** The decision on the stop rule in docs/DECISION-001.md is written after the observation window closes on 2026-12-08. It is mine, and I make it from the raw notes in docs/FEEDBACK.md.
 
+Decision, written 2026-12-09 after the observation window: The feature set looked like what an AI would produce for a chapter announcement tool, a posting form with update types and a status badge on each update. It fit chapter functions, so I accepted it. What the AI would not have given me was the work style of the fraternity, which I got from the three user sessions: the Secretary asked for task assignment and for a field that must be filled in before submitting. The functionality and the chapter context were mine. The AI wrote code and wording from what I supplied.
+
 ## Stranger test
 
 2026-12-03: failed. The reader called it a Trello-like assignment board, could not say who it was for, and did not find the live page.
