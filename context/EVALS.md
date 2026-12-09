@@ -62,14 +62,14 @@ Failures observed in this project, counted, sorted by count. These rows were add
 | A user expected to log in to use the page, and the page has no login (2026-12-01 session) | 1 | Real-user session | interface |
 | F-06-1 says the page marks the extra fields required, and the page does not mark them before submission. Both graders gave Pass, and the second grader's own evidence describes the gap (2026-12-02) | 1 | Judgment eval (evals/judgment.md) | specification |
 | DEPLOY.md and the README listed commands that a fresh clone could not run as written: the README test line pointed the evals at the production Worker and left out the local schema and fixture steps (2026-12-02) | 1 | Fresh-clone run | documentation |
-| npm install on a fresh clone reports 3 high severity vulnerabilities, where the sourcing audit recorded 0 on 2026-11-11. The advisories were not inspected. | 1 | Fresh-clone run | dependency |
+| npm i| npm install on a fresh clone reports 3 high severity vulnerabilities, where the sourcing audit recorded 0 on 2026-11-11. All three are one ws advisory (memory exhaustion DoS via unbounded pong responses), reached through wrangler and miniflare. npm audit --omit=dev reports 0, so it is in dev tooling only and not in the deployed Worker. Not fixed during the observation window, because the only fix is npm audit fix --force, which moves wrangler from the pinned 4.160.1 to 4.171.0. | 1 | Fresh-clone run | dependency |nstall on a fresh clone reports 3 high severity vulnerabilities, where the sourcing audit recorded 0 on 2026-11-11. The advisories were not inspected. | 1 | Fresh-clone run | dependency |
 | A fresh clone installs 40 packages where the sourcing audit recorded 38 on 2026-11-11. The audit's figure is dated and was not changed. | 1 | Fresh-clone run | dependency |
 
 Most frequent category: claims without a traceable source. The response so far is that every number and date in a draft is traced to a command output, a file, or a page, and anything that cannot be traced comes out (the verification plan in docs/DDR-002.md).
 
 ### Evals
 
-- **Code:** `npm test` runs node:test over evals/. The tests POST and PATCH entries, so they write rows. Run them against a local Worker with a local database. Never run them against the HW4 Worker, which the page still calls, or against the production database after launch. Terminal 1: `npx wrangler d1 execute mgt3745-final-entries --local --file=schema.sql --config worker/wrangler.toml`, then `npm run dev`. Terminal 2: `API=http://localhost:8787 npm test`. Result so far: 6 tests, 6 passing against the deployed final-project Worker on 2026-11-12 (commits e29aa2c and 6191eed).
+- **Code:** `npm test` runs node:test over evals/. The tests POST and PATCH entries, so they write rows. Run them against a local Worker with a local database. Never run them against the production database.. Terminal 1: `npx wrangler d1 execute mgt3745-final-entries --local --file=schema.sql --config worker/wrangler.toml`, then `npm run dev`. Terminal 2: `API=http://localhost:8787 npm test`. Result so far: 25 tests, 25 passing against a local Worker and database on 12/08/2026 (commits e29aa2c and 6191eed).
 - **Judgment:** a record in evals/judgment.md, written when the F-06 page behavior is graded. Two graders, me and the graduated brother named in docs/DDR-002.md, with agreement counted.
 - **Decision metric:** the rerunnable query for the leading indicator in context/PROJECT.md (updates posted in the first seven days) goes in evals/queries/.
 
@@ -80,6 +80,9 @@ Written 2026-12-08, after the observation window closed.
 Verdict: refuted. The riskiest assumption was that a chair will use the form instead of posting in the group chat when short on time. The chair said they would rather use the group chat than a web app. That is the first of the two refutation conditions I committed on 2026-11-27, and it was enough. The second condition did not hold: the median time to post was 1:16, under the 2-minute guardrail. The page was fast enough, and the chair still preferred the chat.
 
 What I would do differently: add assigned tasks and a login, so people see either general updates or the tasks assigned to them.
+
+Production verdict: the page and Worker worked in production. The three real users' posts were saved and shown, and there was no outage, failed post, rollback, or fix during the window. The problems found were interface problems, recorded as three rows in the error log. I would not keep it running. It added little value to the chapter: all three users said they would use the group chat instead, and no one posted after the three observed sessions on 2026-12-01.
+
 ## Carried forward from HW5 (September 29 to 30, 2026)
 
 Dating: sections 1 to 4 below are my HW5 work, kept as the record and unchanged. They predict and measure the delegation of F-07 to bolt.new, not the final build. Their paths refer to the HW5 layout. worker.js is now worker/src/index.js, and docs/JUDGMENT.md and docs/COMPARISON.md are in the HW5 repository (mgt3745-hw5), not in this one. The HW4 verification table that was carried here is kept in context/FEATURES.md, where it is current.
