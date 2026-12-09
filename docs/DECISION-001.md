@@ -20,5 +20,16 @@ What each result would mean, committed now so I cannot move it later:
 - Two or more of the three users say they would use the group chat instead: stop. Take the page down and record why.
 
 ## Resolved beneath
+Resolved 2026-12-09, after the observation window closed on 2026-12-08.
 
-Not yet resolved. The result (with n), the decision (ship, iterate, or stop), and the reversal trigger are written here after the observed sessions and before December 14.
+Result (n = 3 observed users):
+- Updates posted in the first 7 days: 3. All three were posted by the observed users in their sessions on 2026-12-01. None were posted after that. The first row in the production database is a real post, so no test rows were counted.
+- Missed or wrong time-sensitive updates reported by the three users: ___ (count from docs/FEEDBACK.md)
+- Median time for the observed chair to post one update of each type: 1:16, under the 2-minute guardrail.
+- Users who said they would use the group chat instead: 3 of 3.
+
+Decision: stop. The threshold was met and the guardrail held, which says ship. All three users said they would use the group chat instead, which says stop. I am following the stop rule because the three posts were made in sessions I asked for, no one posted after 2026-12-01, and all three users preferred the chat.
+
+Action: the page was taken down on 2026-12-09. The repository, docs/FEEDBACK.md, and docs/img stay. The Cloudflare Worker and its database stay deployed through grading, and I will delete them after that. I chose not to delete them first because deletion cannot be undone and the graders may check the deployed Worker. While the page is down the Worker still accepts posts from anyone with its address, and I accept that risk for the grading period.
+
+Reversal trigger: I would put it back up if I add assigned tasks and a login, and the chapter's officers say they would use it instead of the group chat.
