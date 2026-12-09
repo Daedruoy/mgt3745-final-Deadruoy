@@ -2,8 +2,8 @@
 
 **What it is:** A page where a chapter officer posts an announcement that brothers can't miss, such as a practice time, a dues deadline, or what to wear, so it doesn't get buried in the group chat. It is an announcement board, and not a task or assignment board. It is for the Nu Mu chapter of Alpha Phi Alpha at Georgia Tech.
 
-**Try it:** https://daedruoy.github.io/mgt3745-final-Deadruoy/ (GitHub Pages). It is public and has no login, so anything posted there is visible to anyone with the link. The data is stored in a Cloudflare D1 database behind a Cloudflare Worker (https://mgt3745-final.princemuteteke.workers.dev, which returns data and not a page).  
-**Status:** Working and live. The API passes 25 of 25 evals against the deployed Worker (2026-11-30). Three real users were observed on 2026-12-01 (docs/FEEDBACK.md). The 7-day observation window closes on 2026-12-08, and the decision in docs/DECISION-001.md is resolved after that.  
+**Try it:** The live page was taken down on 2026-12-09, after the observation window, because all three observed users said they would use the group chat instead (docs/DECISION-001.md). The code and the evals still run locally; see Run It below.  
+**Status:** Taken down on 2026-12-09. The API passes 25 of 25 evals, run against a local Worker and database (2026-12-02). Three real users were observed on 2026-12-01 and posted 3 updates in the first 7 days, none after their sessions. 
 **Hours spent:** About 40 across the project, which includes the 20 or so since 2026-11-21. FILL
 
 ## See It Work
