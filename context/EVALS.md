@@ -14,12 +14,9 @@ The riskiest assumption is that a chair will use the form, with the required fie
 
 Committed with the RAT, before any F-06 code. Each prediction resolves after the three observed sessions, with counts and not percentages, since n is 3.
 
-- **Tight:** The median time for a chair to post one complete update of each type (three posts) is 2 minutes or less.
-  - Resolution: not yet resolved. Measured with a stopwatch in the chair's observed session.
-- **Loose:** At least 2 of the 3 observed users answer "very disappointed" to "How would you feel if you could no longer use this?"
-  - Resolution: not yet resolved. Answers are recorded in docs/FEEDBACK.md.
-- **Open:** At least one observed user tries to post an update that fits none of the three types (event, dues, or attire).
-  - Resolution: not yet resolved. Noted by the observer during each session.
+- Tight: held. The median time to post one complete update was 1:16, under 2 minutes (chair's posts: 1:30, 1:15, 1:16).
+- Loose: missed. 0 of 3 observed users answered "very disappointed". The threshold was 2 of 3.
+- Open: not observed. No user tried to post an update that fits none of the three types.
 
 ### Success criteria
 
@@ -78,8 +75,11 @@ Most frequent category: claims without a traceable source. The response so far i
 
 ### RAT verdict and production verdict
 
-Not yet resolved. The RAT verdict comes after the three observed sessions. The production verdict comes after the page is deployed and used, and the decision is resolved in docs/DECISION-001.md.
+Written 2026-12-08, after the observation window closed.
 
+Verdict: refuted. The riskiest assumption was that a chair will use the form instead of posting in the group chat when short on time. The chair said they would rather use the group chat than a web app. That is the first of the two refutation conditions I committed on 2026-11-27, and it was enough. The second condition did not hold: the median time to post was 1:16, under the 2-minute guardrail. The page was fast enough, and the chair still preferred the chat.
+
+What I would do differently: add assigned tasks and a login, so people see either general updates or the tasks assigned to them.
 ## Carried forward from HW5 (September 29 to 30, 2026)
 
 Dating: sections 1 to 4 below are my HW5 work, kept as the record and unchanged. They predict and measure the delegation of F-07 to bolt.new, not the final build. Their paths refer to the HW5 layout. worker.js is now worker/src/index.js, and docs/JUDGMENT.md and docs/COMPARISON.md are in the HW5 repository (mgt3745-hw5), not in this one. The HW4 verification table that was carried here is kept in context/FEATURES.md, where it is current.
